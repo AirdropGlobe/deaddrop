@@ -11,6 +11,7 @@
 @property --fog-x2 { syntax: '<percentage>'; inherits: false; initial-value: 70%; }
 @property --fog-x3 { syntax: '<percentage>'; inherits: false; initial-value: 40%; }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
   font-family: Georgia, 'Times New Roman', serif;
