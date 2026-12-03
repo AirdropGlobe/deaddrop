@@ -47,3 +47,38 @@ test('unknown grave is indistinguishable from a read one', async () => {
   assert.equal(r.status, 404);
   assert.equal((await r.json()).error, 'gone');
 });
+
+test('sealed grave: no passphrase -> 401, wrong passphrase -> 401, correct -> 200, then 404', async () => {
+  const bury = await fetch(`${BASE}/api/bury`, {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ body: 'sealed treasure', ttlMinutes: 5, passphrase: 'open sesame' }),
+  });
+  assert.equal(bury.status, 201);
+  const { id } = await bury.json();
+
+  // Attempt 1: no passphrase -> 401, grave survives
+  const noPass = await fetch(`${BASE}/api/grave/${id}`);
+  assert.equal(noPass.status, 401);
+  assert.equal((await noPass.json()).error, 'sealed');
+
+  // Attempt 2: wrong passphrase -> 401, grave survives
+  const wrongPass = await fetch(`${BASE}/api/grave/${id}`, {
+    headers: { 'x-passphrase': 'wrong words' },
+  });
+  assert.equal(wrongPass.status, 401);
+  assert.equal((await wrongPass.json()).error, 'sealed');
+
+  // Attempt 3: correct passphrase -> 200, grave cremated
+  const correct = await fetch(`${BASE}/api/grave/${id}`, {
+    headers: { 'x-passphrase': 'open sesame' },
+  });
+  assert.equal(correct.status, 200);
+  assert.equal((await correct.json()).body, 'sealed treasure');
+
+  // Attempt 4: second read -> 404
+  const second = await fetch(`${BASE}/api/grave/${id}`, {
+    headers: { 'x-passphrase': 'open sesame' },
+  });
+  assert.equal(second.status, 404);
+  assert.equal((await second.json()).error, 'gone');
+});

@@ -16,8 +16,8 @@
   </header>
 
   <section id="bury-panel" class="card">
-    <h2>Bury a secret</h2>
-    <textarea id="secret" rows="5" maxlength="16000" placeholder="Type the secret that must not outlive its first reader…"></textarea>
+    <h2>Consecrate a secret to the earth</h2>
+    <textarea id="secret" rows="5" maxlength="16000" placeholder="Whisper it here… the grave will swallow it whole."></textarea>
     <label>Let it rot after
       <select id="ttl">
         <option value="10">10 minutes</option>
@@ -25,6 +25,9 @@
         <option value="1440">1 day</option>
         <option value="10080">7 days</option>
       </select>
+    </label>
+    <label>Seal it with a passphrase (optional)
+      <input id="passphrase" type="password" placeholder="Leave empty for an unsealed grave">
     </label>
     <button id="bury-btn">⚰️ Bury it</button>
     <p id="bury-error" class="error" hidden></p>
@@ -42,11 +45,47 @@
     <a href="/">Bury your own secret</a>
   </section>
 
+  <section id="seal-panel" class="card" hidden>
+    <h2>🔒 This grave is sealed</h2>
+    <p class="note">You must speak the passphrase to open it.</p>
+    <input id="seal-input" type="password" placeholder="Speak the words…">
+    <button id="seal-btn">🗝️ Speak the words</button>
+    <p id="seal-error" class="error" hidden>The seal holds. Wrong words.</p>
+  </section>
+
   <section id="gone-panel" class="card" hidden>
     <h2>🕸️ Nothing here but dust</h2>
-    <p>This secret was already dug up, or it rotted away. DeadDrop keeps no copies.</p>
-    <a href="/">Bury a secret instead</a>
+    <svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Ground -->
+      <ellipse cx="60" cy="128" rx="48" ry="8" fill="#1a2a1a" opacity=".8"/>
+      <!-- Stone body -->
+      <rect x="22" y="58" width="76" height="68" rx="4" fill="#2a3838"/>
+      <!-- Rounded top / headstone arch -->
+      <ellipse cx="60" cy="58" rx="38" ry="26" fill="#2a3838"/>
+      <ellipse cx="60" cy="58" rx="34" ry="22" fill="#2e3d3d"/>
+      <!-- Chipped / weathered highlight -->
+      <rect x="22" y="60" width="76" height="66" rx="4" fill="#2e3d3d"/>
+      <!-- Crack -->
+      <path d="M60 76 l3 10 -2 8 4 10" stroke="#1a2a2a" stroke-width="1.2" fill="none" opacity=".7"/>
+      <!-- Carved cross -->
+      <rect x="56" y="40" width="8" height="22" rx="2" fill="#203030" opacity=".8"/>
+      <rect x="49" y="46" width="22" height="7" rx="2" fill="#203030" opacity=".8"/>
+      <!-- Carved inscription lines (worn away) -->
+      <rect x="34" y="82" width="52" height="5" rx="2" fill="#1e2e2e" opacity=".6"/>
+      <rect x="40" y="92" width="40" height="4" rx="2" fill="#1e2e2e" opacity=".5"/>
+      <rect x="44" y="101" width="32" height="4" rx="2" fill="#1e2e2e" opacity=".4"/>
+      <!-- Moss / lichen patches -->
+      <ellipse cx="30" cy="88" rx="6" ry="4" fill="#3d5c3a" opacity=".5"/>
+      <ellipse cx="93" cy="102" rx="5" ry="3" fill="#3d5c3a" opacity=".45"/>
+      <!-- Stone shadow / depth edge -->
+      <rect x="22" y="58" width="4" height="68" rx="2" fill="#1e2c2c" opacity=".5"/>
+      <rect x="94" y="58" width="4" height="68" rx="2" fill="#1e2c2c" opacity=".3"/>
+    </svg>
+    <p>Whatever lay here has crumbled. It was dug up by someone else, or simply rotted away. DeadDrop keeps no copies.</p>
+    <a href="/">Bury a new secret</a>
   </section>
+
+  <div id="embers" class="embers" hidden aria-hidden="true"></div>
 </main>
 <script src="/app.js"></script>
 </body>

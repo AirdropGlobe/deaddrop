@@ -6,6 +6,6 @@
 - [x] 4. Expiry sweeper every 30 s (Req 3)
 - [x] 5. Frontend: bury form, one-time link box, grave + dust panels
 - [x] 6. Smoke tests: bury -> read once -> read again is 404; expired grave is 404
-- [ ] 7. Polish pass: fog/moon CSS art, tombstone empty-state illustration, copy tuning
+- [x] 7. Polish pass: fog/moon CSS art, tombstone empty-state illustration, copy tuning
 - [ ] 8. Deploy to a public URL and record it in the README
 - [ ] 9. Record the <3 min demo video (bury -> share -> dig up -> second open = dust)
