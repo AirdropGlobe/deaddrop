@@ -1,0 +1,1 @@
+{"description":"DeadDrop — bury a secret, share the grave. One-time, self-destructing notes with a haunted graveyard UI.","engines":{"node":">=20"},"license":"MIT","name":"deaddrop","scripts":{"start":"node server.js","test":"node --test test/smoke.test.js"},"type":"module","version":"0.1.0"}

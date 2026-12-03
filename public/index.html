@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeadDrop — bury a secret, share the grave</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="fog" aria-hidden="true"></div>
+<main>
+  <header>
+    <h1>🪦 DeadDrop</h1>
+    <p class="tagline">Bury a secret. Share the grave. It can be dug up <em>once</em> — then it is gone forever.</p>
+    <p class="stats"><span id="buried-count">…</span> secrets currently buried</p>
+  </header>
+
+  <section id="bury-panel" class="card">
+    <h2>Bury a secret</h2>
+    <textarea id="secret" rows="5" maxlength="16000" placeholder="Type the secret that must not outlive its first reader…"></textarea>
+    <label>Let it rot after
+      <select id="ttl">
+        <option value="10">10 minutes</option>
+        <option value="60" selected>1 hour</option>
+        <option value="1440">1 day</option>
+        <option value="10080">7 days</option>
+      </select>
+    </label>
+    <button id="bury-btn">⚰️ Bury it</button>
+    <p id="bury-error" class="error" hidden></p>
+    <div id="link-box" hidden>
+      <p>Your one-time grave link — whoever opens it first takes the secret:</p>
+      <input id="link" readonly>
+      <button id="copy-btn">Copy</button>
+    </div>
+  </section>
+
+  <section id="grave-panel" class="card" hidden>
+    <h2>You dug up a secret</h2>
+    <pre id="revealed"></pre>
+    <p class="note">This grave is now empty. No one — not even you — can read it again.</p>
+    <a href="/">Bury your own secret</a>
+  </section>
+
+  <section id="gone-panel" class="card" hidden>
+    <h2>🕸️ Nothing here but dust</h2>
+    <p>This secret was already dug up, or it rotted away. DeadDrop keeps no copies.</p>
+    <a href="/">Bury a secret instead</a>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

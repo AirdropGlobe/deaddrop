@@ -1,0 +1,1 @@
+{"name":"Run smoke tests when server changes","then":{"command":"npm test","type":"runCommand"},"version":"1.0.0","when":{"patterns":["server.js","test/**/*.js"],"type":"fileEdited"}}
